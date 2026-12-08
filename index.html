@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0d9488">
+<meta name="description" content="Math Asik Kelas 1-3: latihan Matematika SD kelas 1, 2, 3 per topik dengan pembahasan dan analisis skor.">
+<title>Math Asik Kelas 1-3 — Latihan Matematika SD</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<style>
+:root{--teal:#0d9488;--teal-d:#115e59;--soft:#ccfbf1;--latar:#f0fdfa;--ink:#122b28;--muted:#52706b;--card:#fff;--ok:#15803d;--ok-bg:#dcfce7;--salah:#b91c1c;--salah-bg:#fee2e2;--kuning:#b45309;--kuning-bg:#fef3c7;--garis:#99f6e4;--radius:16px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--latar);color:var(--ink);padding:0 14px calc(28px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;line-height:1.5}
+header.appbar{position:sticky;top:0;z-index:20;background:var(--latar);padding:12px 0 8px;display:flex;align-items:center;gap:10px}
+.logo{width:42px;height:42px;border-radius:12px;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex:none}
+header.appbar h1{font-size:19px;margin:0;line-height:1.2}
+header.appbar p{margin:1px 0 0;font-size:12px;color:var(--muted)}
+.badge{margin-left:auto;flex:none;font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--kuning-bg);color:var(--kuning);border:1px solid #fcd34d}
+.badge.penuh{background:var(--ok-bg);color:var(--ok);border-color:#86efac}
+.card{background:var(--card);border-radius:var(--radius);padding:16px;margin-top:14px;box-shadow:0 4px 14px rgba(13,148,136,.08);border:1px solid var(--garis)}
+.card h2{margin:0 0 6px;font-size:17px}.card h3{margin:0 0 6px;font-size:15px}
+.note{font-size:13px;color:var(--muted);margin:6px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--teal);color:#fff;font-weight:700;border:none;border-radius:12px;padding:12px 18px;font-size:15px;cursor:pointer;min-height:48px;text-decoration:none}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:#fff;color:var(--teal-d);border:2px solid var(--soft)}
+.btn.lebar{width:100%}
+.tumpuk{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.kelas-row{display:flex;gap:8px;margin-top:10px}
+.kelas-btn{flex:1;padding:12px 6px;border-radius:12px;border:2px solid var(--soft);background:#fff;font-weight:800;font-size:16px;color:var(--teal-d);cursor:pointer;min-height:52px}
+.kelas-btn.aktif{background:var(--teal);color:#fff;border-color:var(--teal)}
+.topik{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1px solid var(--garis);border-radius:14px;padding:14px;cursor:pointer;margin-top:10px;box-shadow:0 3px 10px rgba(13,148,136,.06)}
+.topik .info{flex:1;min-width:0}.topik .nama{font-weight:700;font-size:16px}.topik .meta{font-size:12px;color:var(--muted)}
+.chip{flex:none;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px}
+.chip.gratis{background:var(--ok-bg);color:var(--ok)}.chip.kunci{background:var(--kuning-bg);color:var(--kuning)}
+.bar{height:10px;background:#ccfbf1;border-radius:99px;overflow:hidden;margin-top:6px}
+.bar>i{display:block;height:100%;background:var(--teal);border-radius:99px}
+.bar.ok>i{background:var(--ok)}.bar.warn>i{background:#d97706}.bar.low>i{background:var(--salah)}
+.soal-teks{font-size:19px;font-weight:600}
+.opsi{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--garis);border-radius:12px;padding:14px;margin-top:8px;font-size:17px;cursor:pointer;min-height:52px}
+.opsi.benar{border-color:var(--ok);background:var(--ok-bg)}
+.opsi.salah{border-color:var(--salah);background:var(--salah-bg)}
+.opsi:disabled{cursor:default}
+.pembahasan{margin-top:12px;padding:12px;border-radius:12px;background:#f8fafc;border:1px solid var(--garis);font-size:15px}
+input.kode{width:100%;padding:13px;border:2px solid var(--garis);border-radius:12px;font-size:16px;text-transform:uppercase}
+.skor-besar{font-size:40px;font-weight:800;text-align:center;color:var(--teal-d)}
+.bintang{text-align:center;font-size:26px;letter-spacing:4px}
+footer{margin-top:26px;font-size:12px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<header class="appbar">
+  <div class="logo">123</div>
+  <div><h1>Math Asik Kelas 1-3</h1><p>Latihan Matematika SD</p></div>
+  <span class="badge" id="badge">Demo Gratis</span>
+</header>
+<main id="app"></main>
+<footer>Toko Aplikasi Edukasi AwwanMahda • Latihan Matematika kelas 1, 2, dan 3 per topik dengan pembahasan.</footer>
+<script>
+"use strict";
+const DATA = {"soal": [{"kelas": 1, "topik": "Bilangan 1–20", "soal": "Bilangan setelah 6 adalah …", "pilihan": ["7", "8", "9", "17"], "jawaban": 0, "pembahasan": "Urutan bilangan: 6, lalu 7.", "cek": {"jenis": "tambah", "a": 6, "b": 1}, "id": "M001"}, {"kelas": 1, "topik": "Bilangan 1–20", "soal": "Bilangan setelah 11 adalah …", "pilihan": ["13", "12", "14", "22"], "jawaban": 1, "pembahasan": "Urutan bilangan: 11, lalu 12.", "cek": {"jenis": "tambah", "a": 11, "b": 1}, "id": "M002"}, {"kelas": 1, "topik": "Bilangan 1–20", "soal": "Bilangan setelah 14 adalah …", "pilihan": ["16", "17", "15", "25"], "jawaban": 2, "pembahasan": "Urutan bilangan: 14, lalu 15.", "cek": {"jenis": "tambah", "a": 14, "b": 1}, "id": "M003"}, {"kelas": 1, "topik": "Bilangan 1–20", "soal": "Bilangan setelah 18 adalah …", "pilihan": ["20", "21", "29", "19"], "jawaban": 3, "pembahasan": "Urutan bilangan: 18, lalu 19.", "cek": {"jenis": "tambah", "a": 18, "b": 1}, "id": "M004"}, {"kelas": 1, "topik": "Bilangan 1–20", "soal": "Bilangan yang lebih besar dari 11 dan lebih kecil dari 16, dan genap, salah satunya adalah …", "pilihan": ["15", "14", "16", "24"], "jawaban": 1, "pembahasan": "Bilangan genap di antara 11 dan 16 adalah 12 dan 14. 14 ada pada pilihan.", "cek": {"jenis": "tambah", "a": 7, "b": 7}, "id": "M005"}, {"kelas": 1, "topik": "Penjumlahan", "soal": "3 + 4 = …", "pilihan": ["8", "9", "7", "17"], "jawaban": 2, "pembahasan": "3 ditambah 4 sama dengan 7.", "cek": {"jenis": "tambah", "a": 3, "b": 4}, "id": "M006"}, {"kelas": 1, "topik": "Penjumlahan", "soal": "5 + 6 = …", "pilihan": ["12", "13", "21", "11"], "jawaban": 3, "pembahasan": "5 ditambah 6 sama dengan 11.", "cek": {"jenis": "tambah", "a": 5, "b": 6}, "id": "M007"}, {"kelas": 1, "topik": "Penjumlahan", "soal": "8 + 7 = …", "pilihan": ["15", "16", "17", "25"], "jawaban": 0, "pembahasan": "8 ditambah 7 sama dengan 15.", "cek": {"jenis": "tambah", "a": 8, "b": 7}, "id": "M008"}, {"kelas": 1, "topik": "Penjumlahan", "soal": "9 + 9 = …", "pilihan": ["19", "18", "20", "28"], "jawaban": 1, "pembahasan": "9 ditambah 9 sama dengan 18.", "cek": {"jenis": "tambah", "a": 9, "b": 9}, "id": "M009"}, {"kelas": 1, "topik": "Penjumlahan", "soal": "12 + 5 = …", "pilihan": ["18", "19", "17", "27"], "jawaban": 2, "pembahasan": "12 ditambah 5 sama dengan 17.", "cek": {"jenis": "tambah", "a": 12, "b": 5}, "id": "M010"}, {"kelas": 1, "topik": "Pengurangan", "soal": "9 − 4 = …", "pilihan": ["6", "7", "15", "5"], "jawaban": 3, "pembahasan": "9 dikurang 4 sama dengan 5.", "cek": {"jenis": "kurang", "a": 9, "b": 4}, "id": "M011"}, {"kelas": 1, "topik": "Pengurangan", "soal": "13 − 6 = …", "pilihan": ["7", "8", "9", "17"], "jawaban": 0, "pembahasan": "13 dikurang 6 sama dengan 7.", "cek": {"jenis": "kurang", "a": 13, "b": 6}, "id": "M012"}, {"kelas": 1, "topik": "Pengurangan", "soal": "15 − 8 = …", "pilihan": ["8", "7", "9", "17"], "jawaban": 1, "pembahasan": "15 dikurang 8 sama dengan 7.", "cek": {"jenis": "kurang", "a": 15, "b": 8}, "id": "M013"}, {"kelas": 1, "topik": "Pengurangan", "soal": "18 − 9 = …", "pilihan": ["10", "11", "9", "19"], "jawaban": 2, "pembahasan": "18 dikurang 9 sama dengan 9.", "cek": {"jenis": "kurang", "a": 18, "b": 9}, "id": "M014"}, {"kelas": 1, "topik": "Pengurangan", "soal": "11 − 5 = …", "pilihan": ["7", "8", "16", "6"], "jawaban": 3, "pembahasan": "11 dikurang 5 sama dengan 6.", "cek": {"jenis": "kurang", "a": 11, "b": 5}, "id": "M015"}, {"kelas": 1, "topik": "Bentuk & Pola", "soal": "Bentuk yang memiliki 3 sisi adalah …", "pilihan": ["Segitiga", "Lingkaran", "Persegi", "Persegi panjang"], "jawaban": 0, "pembahasan": "Segitiga memiliki 3 sisi.", "cek": {"jenis": "teks", "jawab": "Segitiga"}, "id": "M016"}, {"kelas": 1, "topik": "Bentuk & Pola", "soal": "Bentuk yang tidak memiliki sudut adalah …", "pilihan": ["Segitiga", "Lingkaran", "Persegi", "Persegi panjang"], "jawaban": 1, "pembahasan": "Lingkaran berbentuk bulat dan tidak memiliki sudut.", "cek": {"jenis": "teks", "jawab": "Lingkaran"}, "id": "M017"}, {"kelas": 1, "topik": "Bentuk & Pola", "soal": "Persegi memiliki sisi sebanyak …", "pilihan": ["3", "5", "4", "6"], "jawaban": 2, "pembahasan": "Persegi memiliki 4 sisi yang sama panjang.", "cek": {"jenis": "teks", "jawab": "4"}, "id": "M018"}, {"kelas": 1, "topik": "Bentuk & Pola", "soal": "Pola berikutnya: ● ▲ ● ▲ ● …", "pilihan": ["●", "■", "★", "▲"], "jawaban": 3, "pembahasan": "Polanya bergantian lingkaran dan segitiga, jadi berikutnya segitiga.", "cek": {"jenis": "teks", "jawab": "▲"}, "id": "M019"}, {"kelas": 1, "topik": "Bentuk & Pola", "soal": "Benda yang berbentuk lingkaran adalah …", "pilihan": ["Koin", "Buku", "Pintu", "Jendela persegi"], "jawaban": 0, "pembahasan": "Koin berbentuk lingkaran.", "cek": {"jenis": "teks", "jawab": "Koin"}, "id": "M020"}, {"kelas": 1, "topik": "Pengukuran Sederhana", "soal": "Di antara pensil 12 cm dan pensil 9 cm, yang lebih panjang adalah pensil …", "pilihan": ["9 cm", "12 cm", "Sama panjang", "Tidak bisa tahu"], "jawaban": 1, "pembahasan": "12 lebih besar dari 9, jadi pensil 12 cm lebih panjang.", "cek": {"jenis": "teks", "jawab": "12 cm"}, "id": "M021"}, {"kelas": 1, "topik": "Pengukuran Sederhana", "soal": "1 jam sama dengan … menit", "pilihan": ["30", "12", "60", "100"], "jawaban": 2, "pembahasan": "Satu jam sama dengan 60 menit.", "cek": {"jenis": "teks", "jawab": "60"}, "id": "M022"}, {"kelas": 1, "topik": "Pengukuran Sederhana", "soal": "Pukul 7 pagi, jarum pendek jam menunjuk angka …", "pilihan": ["12", "6", "1", "7"], "jawaban": 3, "pembahasan": "Jarum pendek menunjukkan jam, jadi menunjuk angka 7.", "cek": {"jenis": "teks", "jawab": "7"}, "id": "M023"}, {"kelas": 1, "topik": "Pengukuran Sederhana", "soal": "Benda yang lebih berat di antara kapas dan batu adalah …", "pilihan": ["Batu", "Kapas", "Sama berat", "Tidak bisa tahu"], "jawaban": 0, "pembahasan": "Batu lebih berat daripada kapas.", "cek": {"jenis": "teks", "jawab": "Batu"}, "id": "M024"}, {"kelas": 1, "topik": "Pengukuran Sederhana", "soal": "Penggaris dipakai untuk mengukur …", "pilihan": ["Berat", "Panjang", "Waktu", "Suhu"], "jawaban": 1, "pembahasan": "Penggaris dipakai untuk mengukur panjang benda.", "cek": {"jenis": "teks", "jawab": "Panjang"}, "id": "M025"}, {"kelas": 1, "topik": "Soal Cerita", "soal": "Rina mempunyai 6 permen. Ia diberi 3 permen lagi. Permen Rina sekarang …", "pilihan": ["10", "11", "9", "19"], "jawaban": 2, "pembahasan": "6 ditambah 3 sama dengan 9.", "cek": {"jenis": "tambah", "a": 6, "b": 3}, "id": "M026"}, {"kelas": 1, "topik": "Soal Cerita", "soal": "Ada 10 burung di pohon. 4 burung terbang pergi. Burung yang tinggal …", "pilihan": ["7", "8", "16", "6"], "jawaban": 3, "pembahasan": "10 dikurang 4 sama dengan 6.", "cek": {"jenis": "kurang", "a": 10, "b": 4}, "id": "M027"}, {"kelas": 1, "topik": "Soal Cerita", "soal": "Budi punya 5 kelereng dan Dedi punya 5 kelereng. Kelereng mereka seluruhnya …", "pilihan": ["10", "11", "12", "20"], "jawaban": 0, "pembahasan": "5 ditambah 5 sama dengan 10.", "cek": {"jenis": "tambah", "a": 5, "b": 5}, "id": "M028"}, {"kelas": 1, "topik": "Soal Cerita", "soal": "Siti mempunyai 14 stiker. Ia memberikan 7 stiker kepada adiknya. Stiker Siti sekarang …", "pilihan": ["8", "7", "9", "17"], "jawaban": 1, "pembahasan": "14 dikurang 7 sama dengan 7.", "cek": {"jenis": "kurang", "a": 14, "b": 7}, "id": "M029"}, {"kelas": 1, "topik": "Soal Cerita", "soal": "Di keranjang ada 8 jeruk. Ibu menambah 6 jeruk. Jeruk di keranjang sekarang …", "pilihan": ["15", "16", "14", "24"], "jawaban": 2, "pembahasan": "8 ditambah 6 sama dengan 14.", "cek": {"jenis": "tambah", "a": 8, "b": 6}, "id": "M030"}, {"kelas": 2, "topik": "Bilangan & Nilai Tempat", "soal": "Nilai angka 4 pada bilangan 247 adalah …", "pilihan": ["50", "30", "140", "40"], "jawaban": 3, "pembahasan": "Angka 4 menempati tempat puluhan, jadi nilainya 4 × 10 = 40.", "cek": {"jenis": "nilai_tempat", "n": 247, "posisi": 1}, "id": "M031"}, {"kelas": 2, "topik": "Bilangan & Nilai Tempat", "soal": "Nilai angka 3 pada bilangan 385 adalah …", "pilihan": ["300", "310", "290", "400"], "jawaban": 0, "pembahasan": "Angka 3 menempati tempat ratusan, jadi nilainya 3 × 100 = 300.", "cek": {"jenis": "nilai_tempat", "n": 385, "posisi": 2}, "id": "M032"}, {"kelas": 2, "topik": "Bilangan & Nilai Tempat", "soal": "Nilai angka 9 pada bilangan 629 adalah …", "pilihan": ["19", "9", "109", "10"], "jawaban": 1, "pembahasan": "Angka 9 menempati tempat satuan, jadi nilainya 9 × 1 = 9.", "cek": {"jenis": "nilai_tempat", "n": 629, "posisi": 0}, "id": "M033"}, {"kelas": 2, "topik": "Bilangan & Nilai Tempat", "soal": "Nilai angka 1 pada bilangan 914 adalah …", "pilihan": ["20", "0", "10", "110"], "jawaban": 2, "pembahasan": "Angka 1 menempati tempat puluhan, jadi nilainya 1 × 10 = 10.", "cek": {"jenis": "nilai_tempat", "n": 914, "posisi": 1}, "id": "M034"}, {"kelas": 2, "topik": "Bilangan & Nilai Tempat", "soal": "Nilai angka 5 pada bilangan 503 adalah …", "pilihan": ["510", "490", "600", "500"], "jawaban": 3, "pembahasan": "Angka 5 menempati tempat ratusan, jadi nilainya 5 × 100 = 500.", "cek": {"jenis": "nilai_tempat", "n": 503, "posisi": 2}, "id": "M035"}, {"kelas": 2, "topik": "Penjumlahan Bersusun", "soal": "47 + 35 = …", "pilihan": ["82", "92", "72", "182"], "jawaban": 0, "pembahasan": "47 ditambah 35 sama dengan 82.", "cek": {"jenis": "tambah", "a": 47, "b": 35}, "id": "M036"}, {"kelas": 2, "topik": "Penjumlahan Bersusun", "soal": "128 + 64 = …", "pilihan": ["202", "192", "182", "292"], "jawaban": 1, "pembahasan": "128 ditambah 64 sama dengan 192.", "cek": {"jenis": "tambah", "a": 128, "b": 64}, "id": "M037"}, {"kelas": 2, "topik": "Penjumlahan Bersusun", "soal": "256 + 137 = …", "pilihan": ["403", "383", "393", "493"], "jawaban": 2, "pembahasan": "256 ditambah 137 sama dengan 393.", "cek": {"jenis": "tambah", "a": 256, "b": 137}, "id": "M038"}, {"kelas": 2, "topik": "Penjumlahan Bersusun", "soal": "389 + 245 = …", "pilihan": ["644", "624", "734", "634"], "jawaban": 3, "pembahasan": "389 ditambah 245 sama dengan 634.", "cek": {"jenis": "tambah", "a": 389, "b": 245}, "id": "M039"}, {"kelas": 2, "topik": "Penjumlahan Bersusun", "soal": "175 + 88 = …", "pilihan": ["263", "273", "253", "363"], "jawaban": 0, "pembahasan": "175 ditambah 88 sama dengan 263.", "cek": {"jenis": "tambah", "a": 175, "b": 88}, "id": "M040"}, {"kelas": 2, "topik": "Pengurangan Bersusun", "soal": "82 − 47 = …", "pilihan": ["45", "35", "25", "135"], "jawaban": 1, "pembahasan": "82 dikurang 47 sama dengan 35.", "cek": {"jenis": "kurang", "a": 82, "b": 47}, "id": "M041"}, {"kelas": 2, "topik": "Pengurangan Bersusun", "soal": "150 − 76 = …", "pilihan": ["84", "64", "74", "174"], "jawaban": 2, "pembahasan": "150 dikurang 76 sama dengan 74.", "cek": {"jenis": "kurang", "a": 150, "b": 76}, "id": "M042"}, {"kelas": 2, "topik": "Pengurangan Bersusun", "soal": "324 − 158 = …", "pilihan": ["176", "156", "266", "166"], "jawaban": 3, "pembahasan": "324 dikurang 158 sama dengan 166.", "cek": {"jenis": "kurang", "a": 324, "b": 158}, "id": "M043"}, {"kelas": 2, "topik": "Pengurangan Bersusun", "soal": "501 − 267 = …", "pilihan": ["234", "244", "224", "334"], "jawaban": 0, "pembahasan": "501 dikurang 267 sama dengan 234.", "cek": {"jenis": "kurang", "a": 501, "b": 267}, "id": "M044"}, {"kelas": 2, "topik": "Pengurangan Bersusun", "soal": "430 − 189 = …", "pilihan": ["251", "241", "231", "341"], "jawaban": 1, "pembahasan": "430 dikurang 189 sama dengan 241.", "cek": {"jenis": "kurang", "a": 430, "b": 189}, "id": "M045"}, {"kelas": 2, "topik": "Perkalian Dasar", "soal": "3 × 4 = …", "pilihan": ["13", "14", "12", "22"], "jawaban": 2, "pembahasan": "3 × 4 artinya 3 dijumlahkan 4 kali, hasilnya 12.", "cek": {"jenis": "kali", "a": 3, "b": 4}, "id": "M046"}, {"kelas": 2, "topik": "Perkalian Dasar", "soal": "6 × 5 = …", "pilihan": ["31", "32", "40", "30"], "jawaban": 3, "pembahasan": "6 × 5 artinya 6 dijumlahkan 5 kali, hasilnya 30.", "cek": {"jenis": "kali", "a": 6, "b": 5}, "id": "M047"}, {"kelas": 2, "topik": "Perkalian Dasar", "soal": "7 × 3 = …", "pilihan": ["21", "22", "23", "31"], "jawaban": 0, "pembahasan": "7 × 3 artinya 7 dijumlahkan 3 kali, hasilnya 21.", "cek": {"jenis": "kali", "a": 7, "b": 3}, "id": "M048"}, {"kelas": 2, "topik": "Perkalian Dasar", "soal": "8 × 4 = …", "pilihan": ["33", "32", "34", "42"], "jawaban": 1, "pembahasan": "8 × 4 artinya 8 dijumlahkan 4 kali, hasilnya 32.", "cek": {"jenis": "kali", "a": 8, "b": 4}, "id": "M049"}, {"kelas": 2, "topik": "Perkalian Dasar", "soal": "9 × 6 = …", "pilihan": ["55", "56", "54", "64"], "jawaban": 2, "pembahasan": "9 × 6 artinya 9 dijumlahkan 6 kali, hasilnya 54.", "cek": {"jenis": "kali", "a": 9, "b": 6}, "id": "M050"}, {"kelas": 2, "topik": "Pembagian Dasar", "soal": "24 ÷ 4 = …", "pilihan": ["7", "8", "16", "6"], "jawaban": 3, "pembahasan": "Karena 4 × 6 = 24, maka 24 ÷ 4 = 6.", "cek": {"jenis": "bagi", "a": 24, "b": 4}, "id": "M051"}, {"kelas": 2, "topik": "Pembagian Dasar", "soal": "35 ÷ 5 = …", "pilihan": ["7", "8", "9", "17"], "jawaban": 0, "pembahasan": "Karena 5 × 7 = 35, maka 35 ÷ 5 = 7.", "cek": {"jenis": "bagi", "a": 35, "b": 5}, "id": "M052"}, {"kelas": 2, "topik": "Pembagian Dasar", "soal": "24 ÷ 3 = …", "pilihan": ["9", "8", "10", "18"], "jawaban": 1, "pembahasan": "Karena 3 × 8 = 24, maka 24 ÷ 3 = 8.", "cek": {"jenis": "bagi", "a": 24, "b": 3}, "id": "M053"}, {"kelas": 2, "topik": "Pembagian Dasar", "soal": "24 ÷ 6 = …", "pilihan": ["5", "6", "4", "14"], "jawaban": 2, "pembahasan": "Karena 6 × 4 = 24, maka 24 ÷ 6 = 4.", "cek": {"jenis": "bagi", "a": 24, "b": 6}, "id": "M054"}, {"kelas": 2, "topik": "Pembagian Dasar", "soal": "40 ÷ 8 = …", "pilihan": ["6", "7", "15", "5"], "jawaban": 3, "pembahasan": "Karena 8 × 5 = 40, maka 40 ÷ 8 = 5.", "cek": {"jenis": "bagi", "a": 40, "b": 8}, "id": "M055"}, {"kelas": 2, "topik": "Pengukuran & Waktu", "soal": "3 meter = … cm", "pilihan": ["300", "400", "200", "310"], "jawaban": 0, "pembahasan": "1 meter = 100 cm, jadi 3 meter = 300 cm.", "cek": {"jenis": "kali", "a": 3, "b": 100}, "id": "M056"}, {"kelas": 2, "topik": "Pengukuran & Waktu", "soal": "5 meter = … cm", "pilihan": ["600", "500", "400", "510"], "jawaban": 1, "pembahasan": "1 meter = 100 cm, jadi 5 meter = 500 cm.", "cek": {"jenis": "kali", "a": 5, "b": 100}, "id": "M057"}, {"kelas": 2, "topik": "Pengukuran & Waktu", "soal": "2 meter = … cm", "pilihan": ["300", "100", "200", "210"], "jawaban": 2, "pembahasan": "1 meter = 100 cm, jadi 2 meter = 200 cm.", "cek": {"jenis": "kali", "a": 2, "b": 100}, "id": "M058"}, {"kelas": 2, "topik": "Pengukuran & Waktu", "soal": "1 jam 30 menit sama dengan …", "pilihan": ["60 menit", "120 menit", "30 menit", "90 menit"], "jawaban": 3, "pembahasan": "1 jam = 60 menit, ditambah 30 menit menjadi 90 menit.", "cek": {"jenis": "teks", "jawab": "90 menit"}, "id": "M059"}, {"kelas": 2, "topik": "Pengukuran & Waktu", "soal": "Hari setelah Selasa adalah …", "pilihan": ["Rabu", "Selasa", "Kamis", "Jumat"], "jawaban": 0, "pembahasan": "Urutan hari: Senin, Selasa, Rabu, Kamis, Jumat, Sabtu, Minggu.", "cek": {"jenis": "teks", "jawab": "Rabu"}, "id": "M060"}, {"kelas": 3, "topik": "Bilangan Ribuan", "soal": "Nilai angka 4 pada bilangan 3.472 adalah …", "pilihan": ["500", "400", "300", "1.400"], "jawaban": 1, "pembahasan": "Angka 4 menempati tempat ratusan, jadi nilainya 4 × 100 = 400.", "cek": {"jenis": "nilai_tempat", "n": 3472, "posisi": 2}, "id": "M061"}, {"kelas": 3, "topik": "Bilangan Ribuan", "soal": "Nilai angka 5 pada bilangan 5.806 adalah …", "pilihan": ["5.100", "4.900", "5.000", "6.000"], "jawaban": 2, "pembahasan": "Angka 5 menempati tempat ribuan, jadi nilainya 5 × 1.000 = 5.000.", "cek": {"jenis": "nilai_tempat", "n": 5806, "posisi": 3}, "id": "M062"}, {"kelas": 3, "topik": "Bilangan Ribuan", "soal": "Nilai angka 1 pada bilangan 7.219 adalah …", "pilihan": ["110", "1.010", "20", "10"], "jawaban": 3, "pembahasan": "Angka 1 menempati tempat puluhan, jadi nilainya 1 × 10 = 10.", "cek": {"jenis": "nilai_tempat", "n": 7219, "posisi": 1}, "id": "M063"}, {"kelas": 3, "topik": "Bilangan Ribuan", "soal": "Nilai angka 0 pada bilangan 9.640 adalah …", "pilihan": ["0", "100", "1.000", "10"], "jawaban": 0, "pembahasan": "Angka 0 menempati tempat satuan, jadi nilainya 0 × 1 = 0.", "cek": {"jenis": "nilai_tempat", "n": 9640, "posisi": 0}, "id": "M064"}, {"kelas": 3, "topik": "Bilangan Ribuan", "soal": "Nilai angka 0 pada bilangan 4.058 adalah …", "pilihan": ["100", "0", "1.000", "10"], "jawaban": 1, "pembahasan": "Angka 0 menempati tempat ratusan, jadi nilainya 0 × 100 = 0.", "cek": {"jenis": "nilai_tempat", "n": 4058, "posisi": 2}, "id": "M065"}, {"kelas": 3, "topik": "Perkalian", "soal": "24 × 3 = …", "pilihan": ["82", "62", "72", "172"], "jawaban": 2, "pembahasan": "24 × 3 sama dengan 72.", "cek": {"jenis": "kali", "a": 24, "b": 3}, "id": "M066"}, {"kelas": 3, "topik": "Perkalian", "soal": "36 × 4 = …", "pilihan": ["154", "134", "244", "144"], "jawaban": 3, "pembahasan": "36 × 4 sama dengan 144.", "cek": {"jenis": "kali", "a": 36, "b": 4}, "id": "M067"}, {"kelas": 3, "topik": "Perkalian", "soal": "125 × 2 = …", "pilihan": ["250", "260", "240", "350"], "jawaban": 0, "pembahasan": "125 × 2 sama dengan 250.", "cek": {"jenis": "kali", "a": 125, "b": 2}, "id": "M068"}, {"kelas": 3, "topik": "Perkalian", "soal": "47 × 5 = …", "pilihan": ["245", "235", "225", "335"], "jawaban": 1, "pembahasan": "47 × 5 sama dengan 235.", "cek": {"jenis": "kali", "a": 47, "b": 5}, "id": "M069"}, {"kelas": 3, "topik": "Perkalian", "soal": "108 × 6 = …", "pilihan": ["658", "638", "648", "748"], "jawaban": 2, "pembahasan": "108 × 6 sama dengan 648.", "cek": {"jenis": "kali", "a": 108, "b": 6}, "id": "M070"}, {"kelas": 3, "topik": "Pembagian", "soal": "92 ÷ 4 = …", "pilihan": ["24", "22", "33", "23"], "jawaban": 3, "pembahasan": "Karena 4 × 23 = 92, maka 92 ÷ 4 = 23.", "cek": {"jenis": "bagi", "a": 92, "b": 4}, "id": "M071"}, {"kelas": 3, "topik": "Pembagian", "soal": "180 ÷ 5 = …", "pilihan": ["36", "37", "35", "46"], "jawaban": 0, "pembahasan": "Karena 5 × 36 = 180, maka 180 ÷ 5 = 36.", "cek": {"jenis": "bagi", "a": 180, "b": 5}, "id": "M072"}, {"kelas": 3, "topik": "Pembagian", "soal": "141 ÷ 3 = …", "pilihan": ["48", "47", "46", "57"], "jawaban": 1, "pembahasan": "Karena 3 × 47 = 141, maka 141 ÷ 3 = 47.", "cek": {"jenis": "bagi", "a": 141, "b": 3}, "id": "M073"}, {"kelas": 3, "topik": "Pembagian", "soal": "168 ÷ 6 = …", "pilihan": ["29", "27", "28", "38"], "jawaban": 2, "pembahasan": "Karena 6 × 28 = 168, maka 168 ÷ 6 = 28.", "cek": {"jenis": "bagi", "a": 168, "b": 6}, "id": "M074"}, {"kelas": 3, "topik": "Pembagian", "soal": "152 ÷ 8 = …", "pilihan": ["20", "18", "29", "19"], "jawaban": 3, "pembahasan": "Karena 8 × 19 = 152, maka 152 ÷ 8 = 19.", "cek": {"jenis": "bagi", "a": 152, "b": 8}, "id": "M075"}, {"kelas": 3, "topik": "Pecahan Sederhana", "soal": "Pecahan yang menunjukkan 1 dari 2 bagian sama besar adalah …", "pilihan": ["1/2", "1/3", "2/3", "1/4"], "jawaban": 0, "pembahasan": "Satu bagian dari dua bagian yang sama besar ditulis 1/2.", "cek": {"jenis": "teks", "jawab": "1/2"}, "id": "M076"}, {"kelas": 3, "topik": "Pecahan Sederhana", "soal": "1/4 + 2/4 = …", "pilihan": ["3/8", "3/4", "2/4", "1/4"], "jawaban": 1, "pembahasan": "Penyebut sama: 1 + 2 = 3, jadi hasilnya 3/4.", "cek": {"jenis": "teks", "jawab": "3/4"}, "id": "M077"}, {"kelas": 3, "topik": "Pecahan Sederhana", "soal": "Pecahan yang lebih besar di antara 2/5 dan 4/5 adalah …", "pilihan": ["2/5", "Sama besar", "4/5", "Tidak bisa tahu"], "jawaban": 2, "pembahasan": "Penyebut sama, pembilang 4 lebih besar dari 2, jadi 4/5 lebih besar.", "cek": {"jenis": "teks", "jawab": "4/5"}, "id": "M078"}, {"kelas": 3, "topik": "Pecahan Sederhana", "soal": "3/6 sama nilainya dengan …", "pilihan": ["1/3", "2/3", "1/4", "1/2"], "jawaban": 3, "pembahasan": "3/6 disederhanakan dengan membagi pembilang dan penyebut dengan 3 menjadi 1/2.", "cek": {"jenis": "teks", "jawab": "1/2"}, "id": "M079"}, {"kelas": 3, "topik": "Pecahan Sederhana", "soal": "5/8 − 2/8 = …", "pilihan": ["3/8", "3/16", "7/8", "2/8"], "jawaban": 0, "pembahasan": "Penyebut sama: 5 − 2 = 3, jadi hasilnya 3/8.", "cek": {"jenis": "teks", "jawab": "3/8"}, "id": "M080"}, {"kelas": 3, "topik": "Keliling & Luas", "soal": "Keliling persegi dengan sisi 6 cm adalah … cm", "pilihan": ["25", "24", "26", "34"], "jawaban": 1, "pembahasan": "Keliling persegi = 4 × sisi = 4 × 6 = 24 cm.", "cek": {"jenis": "kali", "a": 4, "b": 6}, "id": "M081"}, {"kelas": 3, "topik": "Keliling & Luas", "soal": "Keliling persegi dengan sisi 9 cm adalah … cm", "pilihan": ["37", "38", "36", "46"], "jawaban": 2, "pembahasan": "Keliling persegi = 4 × sisi = 4 × 9 = 36 cm.", "cek": {"jenis": "kali", "a": 4, "b": 9}, "id": "M082"}, {"kelas": 3, "topik": "Keliling & Luas", "soal": "Luas persegi panjang dengan panjang 8 cm dan lebar 5 cm adalah … cm²", "pilihan": ["41", "42", "50", "40"], "jawaban": 3, "pembahasan": "Luas = panjang × lebar = 8 × 5 = 40 cm².", "cek": {"jenis": "kali", "a": 8, "b": 5}, "id": "M083"}, {"kelas": 3, "topik": "Keliling & Luas", "soal": "Luas persegi panjang dengan panjang 12 cm dan lebar 4 cm adalah … cm²", "pilihan": ["48", "49", "50", "58"], "jawaban": 0, "pembahasan": "Luas = panjang × lebar = 12 × 4 = 48 cm².", "cek": {"jenis": "kali", "a": 12, "b": 4}, "id": "M084"}, {"kelas": 3, "topik": "Keliling & Luas", "soal": "Keliling persegi panjang dengan panjang 10 cm dan lebar 6 cm adalah … cm", "pilihan": ["33", "32", "34", "42"], "jawaban": 1, "pembahasan": "Keliling = 2 × (10 + 6) = 2 × 16 = 32 cm.", "cek": {"jenis": "kali", "a": 2, "b": 16}, "id": "M085"}, {"kelas": 3, "topik": "Uang & Soal Cerita", "soal": "Ibu memberi Rp5.000. Dina membeli permen Rp2.000. Sisa uang Dina …", "pilihan": ["Rp3.500", "Rp2.500", "Rp3.000", "Rp4.000"], "jawaban": 2, "pembahasan": "Rp5.000 dikurang Rp2.000 sama dengan Rp3.000.", "cek": {"jenis": "kurang", "a": 5000, "b": 2000, "uang": true}, "id": "M086"}, {"kelas": 3, "topik": "Uang & Soal Cerita", "soal": "Harga satu pensil Rp1.500. Harga 3 pensil adalah …", "pilihan": ["Rp5.000", "Rp4.000", "Rp5.500", "Rp4.500"], "jawaban": 3, "pembahasan": "3 × Rp1.500 sama dengan Rp4.500.", "cek": {"jenis": "kali", "a": 3, "b": 1500, "uang": true}, "id": "M087"}, {"kelas": 3, "topik": "Uang & Soal Cerita", "soal": "Rudi mempunyai Rp20.000. Ia membeli buku Rp7.500. Sisa uang Rudi …", "pilihan": ["Rp12.500", "Rp13.000", "Rp12.000", "Rp13.500"], "jawaban": 0, "pembahasan": "Rp20.000 dikurang Rp7.500 sama dengan Rp12.500.", "cek": {"jenis": "kurang", "a": 20000, "b": 7500, "uang": true}, "id": "M088"}, {"kelas": 3, "topik": "Uang & Soal Cerita", "soal": "Harga satu roti Rp2.500. Harga 4 roti adalah …", "pilihan": ["Rp10.500", "Rp10.000", "Rp9.500", "Rp11.000"], "jawaban": 1, "pembahasan": "4 × Rp2.500 sama dengan Rp10.000.", "cek": {"jenis": "kali", "a": 4, "b": 2500, "uang": true}, "id": "M089"}, {"kelas": 3, "topik": "Uang & Soal Cerita", "soal": "Sari membayar dengan Rp10.000 untuk mainan seharga Rp3.500. Kembalian Sari …", "pilihan": ["Rp7.000", "Rp6.000", "Rp6.500", "Rp7.500"], "jawaban": 2, "pembahasan": "Rp10.000 dikurang Rp3.500 sama dengan Rp6.500.", "cek": {"jenis": "kurang", "a": 10000, "b": 3500, "uang": true}, "id": "M090"}], "gratis_topik": {"1": "Bilangan 1–20", "2": "Bilangan & Nilai Tempat", "3": "Bilangan Ribuan"}};
+const KODE_HASH = ["49a3101b6945df2d8c5991675cf790bccbd8eac02d288d3be9df8d7cd600c3da", "7a3790146fc83fb03254fce2970c507be2252a29e7aa65e7d28a757704ac65b1", "58ceee12989329be44ce9b75c4293a91de06d6ed9e947e3878432acf2fd09991", "115cf3f185960c32ab80bd859e707329dd23399cfe8361de2c5f74543c6a7c99", "346b1f61ee3ab1aa122073d8371eb740655c12e90566f188080d38dd5edb56e7", "cbc630517517291f009dc0e9e474c48883fa141427d6d8824e3acfe82350c0b5", "58870312fb11346cafbf54f2479b82a77424380e0b097e5510fde034b8cab474", "fc5e9554ab77285d4d407f22193b75f2dc700984701dceb250a5b21e52808db9", "b789505e08b3038d4505ef69b8db399d94dd29610b565f1361a0215387f7747d", "762eaba017da7b7d31f8fd67f5694b7837bba860c550873d7c3187876fc9b147", "977dd2caeeb3fb14b50ad37451be2a077cf92d72b16945b0304daef4dcb8b200", "ef01e3c23bd49fa5016ba2a185339df61a0c5b6d0429d408c0544b92de353828", "3275b6ad9dcf2267d9fcc0b075aad91451f95838e3c2ab8954d4d7810dd7ec26", "e466e96d36e159a8691f8705c54b0e8b3fe77b21900531c1c1551c3f0a89aebd", "8b59391dcca7c7094a5190701105ccd313b678de7a0aa5f35e9d44c5c71ad3bc", "07d4b63c2510c617b761fca0f2d01aee70d69f7f48f2418e12c1ee3c8dc10e5c", "8c7a18ac47d01c45896718a500b4428f33bffcf7b5e5e3686a4ab6e872518bf6", "3b57a613caf6ceef5acfa9c263f2eff2ca1de8af4bcaa98f15742fdd455a4f66", "508dd7e9e18735be2fd87fc70357b1049ae11ee5f16ff8782bd975eea41f26f7", "f53da369edad8a68a9672e36271034a4d5455a89a6d00ceb46a46ccb4149e23d"];
+const HARGA = "Rp19.000";
+const LINK_BELI = "https://linktr.ee/awwanmahda";
+let terbuka = localStorage.getItem("math13_terbuka") === "1";
+let kelasAktif = 1;
+let progres = {};
+try { progres = JSON.parse(localStorage.getItem("math13_progres") || "{}"); } catch(e){ progres = {}; }
+const app = document.getElementById("app");
+
+async function sha256hex(str){
+  if (window.crypto && crypto.subtle){
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,"0")).join("");
+  }
+  return sha256js(str);
+}
+function sha256js(ascii){
+  function rr(v,a){return (v>>>a)|(v<<(32-a));}
+  const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  let H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const bytes=[]; const utf8=unescape(encodeURIComponent(ascii));
+  for(let i=0;i<utf8.length;i++) bytes.push(utf8.charCodeAt(i));
+  const bitLen=bytes.length*8; bytes.push(0x80);
+  while((bytes.length%64)!==56) bytes.push(0);
+  for(let i=7;i>=0;i--) bytes.push(Math.floor(bitLen/Math.pow(2,i*8))%256);
+  for(let b=0;b<bytes.length;b+=64){
+    const w=new Array(64);
+    for(let t=0;t<16;t++) w[t]=(bytes[b+t*4]<<24)|(bytes[b+t*4+1]<<16)|(bytes[b+t*4+2]<<8)|bytes[b+t*4+3];
+    for(let t=16;t<64;t++){const s0=rr(w[t-15],7)^rr(w[t-15],18)^(w[t-15]>>>3);const s1=rr(w[t-2],17)^rr(w[t-2],19)^(w[t-2]>>>10);w[t]=(w[t-16]+s0+w[t-7]+s1)|0;}
+    let [a,bb,c,d,e,f,g,h]=H;
+    for(let t=0;t<64;t++){const S1=rr(e,6)^rr(e,11)^rr(e,25);const ch=(e&f)^(~e&g);const t1=(h+S1+ch+K[t]+w[t])|0;const S0=rr(a,2)^rr(a,13)^rr(a,22);const mj=(a&bb)^(a&c)^(bb&c);const t2=(S0+mj)|0;h=g;g=f;f=e;e=(d+t1)|0;d=c;c=bb;bb=a;a=(t1+t2)|0;}
+    H=[(H[0]+a)|0,(H[1]+bb)|0,(H[2]+c)|0,(H[3]+d)|0,(H[4]+e)|0,(H[5]+f)|0,(H[6]+g)|0,(H[7]+h)|0];
+  }
+  return H.map(x=>(x>>>0).toString(16).padStart(8,"0")).join("");
+}
+
+function simpan(){ localStorage.setItem("math13_progres", JSON.stringify(progres)); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function soalKelas(k){ return DATA.soal.filter(s => s.kelas === k); }
+function topikKelas(k){
+  const out = [];
+  soalKelas(k).forEach(s => { if (!out.includes(s.topik)) out.push(s.topik); });
+  return out;
+}
+function gratisTopik(k, t){ return DATA.gratis_topik[String(k)] === t; }
+
+function tampilBeranda(){
+  document.getElementById("badge").textContent = terbuka ? "Akses Penuh" : "Demo Gratis";
+  document.getElementById("badge").className = "badge" + (terbuka ? " penuh" : "");
+  let h = `<div class="card"><h2>Yuk berlatih Matematika!</h2>
+    <p class="note">Pilih kelasmu, lalu kerjakan latihan per topik. Setiap soal ada pembahasannya. Topik pertama tiap kelas gratis.</p>
+    <div class="kelas-row">${[1,2,3].map(k => `<button class="kelas-btn ${k===kelasAktif?"aktif":""}" onclick="pilihKelas(${k})">Kelas ${k}</button>`).join("")}</div>
+    <div class="tumpuk">
+      <button class="btn lebar" onclick="mulaiTryout()">⚡ Tryout Mini Gratis (6 soal)</button>
+      <button class="btn ghost lebar" onclick="tampilAnalisis()">📊 Lihat Kemajuanku</button>
+    </div></div>`;
+  topikKelas(kelasAktif).forEach((t, ti) => {
+    const kunci = !gratisTopik(kelasAktif, t) && !terbuka;
+    const p = progres[kelasAktif + "|" + t];
+    const meta = p ? `Skor terbaik: ${p.benar}/${p.total}` : `5 soal latihan`;
+    h += `<button class="topik" onclick="bukaTopik('${esc(t).replace(/'/g,"\\'")}')"><span class="info"><span class="nama">${ti+1}. ${esc(t)}</span><br><span class="meta">${meta}</span></span><span class="chip ${kunci?"kunci":"gratis"}">${kunci?"🔒 Terkunci":"Gratis"}</span></button>`;
+  });
+  if (!terbuka){
+    h += `<div class="card"><h3>Buka semua topik</h3>
+      <p class="note">Sekali bayar ${HARGA} untuk akses penuh edisi ini (kelas 1, 2, dan 3). Sudah punya kode akses? Masukkan di bawah.</p>
+      <input class="kode" id="inpKode" placeholder="Kode akses" autocomplete="off">
+      <div class="tumpuk"><button class="btn lebar" onclick="cekKode()">Aktifkan Kode</button>
+      <a class="btn ghost lebar" href="${LINK_BELI}" target="_blank" rel="noopener">Beli Kode Akses — ${HARGA}</a></div>
+      <p class="note" id="pesanKode"></p></div>`;
+  }
+  app.innerHTML = h; window.scrollTo(0,0);
+}
+function pilihKelas(k){ kelasAktif = k; tampilBeranda(); }
+
+async function cekKode(){
+  const nilai = document.getElementById("inpKode").value.trim().toUpperCase();
+  if (!nilai) return;
+  const h = await sha256hex(nilai);
+  if (KODE_HASH.includes(h)){
+    terbuka = true; localStorage.setItem("math13_terbuka","1"); tampilBeranda();
+  } else {
+    document.getElementById("pesanKode").textContent = "Kode tidak dikenali. Periksa kembali penulisannya.";
+  }
+}
+
+let sesi = null;
+function bukaTopik(t){
+  if (!gratisTopik(kelasAktif, t) && !terbuka){ tampilBeranda(); document.getElementById("inpKode")?.focus(); return; }
+  sesi = {judul: "Kelas " + kelasAktif + " — " + t, soal: soalKelas(kelasAktif).filter(s => s.topik === t), idx: 0, benar: 0, kunci: kelasAktif + "|" + t};
+  tampilSoal();
+}
+function acak(arr){ const a = arr.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function mulaiTryout(){
+  const bebas = soalKelas(kelasAktif).filter(s => gratisTopik(kelasAktif, s.topik) || terbuka);
+  sesi = {judul: "Tryout Mini Kelas " + kelasAktif, soal: acak(bebas).slice(0, 6), idx: 0, benar: 0};
+  tampilSoal();
+}
+
+function tampilSoal(){
+  const q = sesi.soal[sesi.idx];
+  let h = `<div class="card"><h3>${esc(sesi.judul)}</h3>
+    <p class="note">Soal ${sesi.idx+1} dari ${sesi.soal.length}</p>
+    <div class="bar"><i style="width:${(sesi.idx/sesi.soal.length)*100}%"></i></div>
+    <p class="soal-teks">${esc(q.soal)}</p><div id="opsi">`;
+  q.pilihan.forEach((o, i) => { h += `<button class="opsi" onclick="jawab(${i})">${"ABCD"[i]}. ${esc(o)}</button>`; });
+  h += `</div><div id="pembahasan"></div>
+    <div class="tumpuk"><button class="btn ghost lebar" onclick="tampilBeranda()">Kembali ke Beranda</button></div></div>`;
+  app.innerHTML = h; window.scrollTo(0,0);
+}
+
+function jawab(i){
+  const q = sesi.soal[sesi.idx];
+  const benar = i === q.jawaban;
+  if (benar) sesi.benar++;
+  document.querySelectorAll(".opsi").forEach((el, j) => {
+    el.disabled = true;
+    if (j === q.jawaban) el.classList.add("benar");
+    else if (j === i) el.classList.add("salah");
+  });
+  const terakhir = sesi.idx === sesi.soal.length - 1;
+  document.getElementById("pembahasan").innerHTML =
+    `<div class="pembahasan"><b>${benar ? "✅ Benar!" : "❌ Belum tepat."}</b> Jawaban: ${"ABCD"[q.jawaban]}. ${esc(q.pilihan[q.jawaban])}<br>${esc(q.pembahasan)}</div>
+     <div class="tumpuk"><button class="btn lebar" onclick="${terakhir ? "selesai()" : "lanjut()"}">${terakhir ? "Lihat Hasil" : "Soal Berikutnya"}</button></div>`;
+}
+function lanjut(){ sesi.idx++; tampilSoal(); }
+
+function selesai(){
+  const total = sesi.soal.length, benar = sesi.benar;
+  if (sesi.kunci){
+    const lama = progres[sesi.kunci];
+    if (!lama || benar > lama.benar) progres[sesi.kunci] = {benar, total};
+    simpan();
+  }
+  const persen = Math.round(benar/total*100);
+  const bintang = persen >= 80 ? "⭐⭐⭐" : persen >= 50 ? "⭐⭐" : "⭐";
+  app.innerHTML = `<div class="card"><h2 style="text-align:center">${esc(sesi.judul)} Selesai</h2>
+    <div class="bintang">${bintang}</div>
+    <div class="skor-besar">${benar}/${total}</div>
+    <p class="note" style="text-align:center">Skor ${persen}% — ${persen>=80?"hebat, kamu menguasai topik ini!":persen>=50?"bagus, ulangi soal yang salah ya.":"tidak apa-apa, coba lagi pelan-pelan ya."}</p>
+    <div class="tumpuk"><button class="btn lebar" onclick="tampilBeranda()">Kembali ke Beranda</button>
+    <button class="btn ghost lebar" onclick="tampilAnalisis()">📊 Lihat Kemajuanku</button></div></div>`;
+  window.scrollTo(0,0);
+}
+
+function tampilAnalisis(){
+  let h = `<div class="card"><h2>📊 Kemajuanku — Kelas ${kelasAktif}</h2><p class="note">Skor terbaikmu di tiap topik. Bar merah atau kuning artinya topik itu perlu diulang.</p></div>`;
+  topikKelas(kelasAktif).forEach(t => {
+    const p = progres[kelasAktif + "|" + t];
+    const pct = p ? Math.round(p.benar/p.total*100) : 0;
+    const kelas = !p ? "" : pct >= 80 ? "ok" : pct >= 50 ? "warn" : "low";
+    h += `<div class="card" style="padding:12px 16px"><b>${esc(t)}</b><div class="note">${p ? `Skor terbaik ${p.benar}/${p.total} (${pct}%)` : "Belum dikerjakan"}</div><div class="bar ${kelas}"><i style="width:${pct}%"></i></div></div>`;
+  });
+  h += `<div class="tumpuk"><button class="btn lebar" onclick="tampilBeranda()">Kembali ke Beranda</button></div>`;
+  app.innerHTML = h; window.scrollTo(0,0);
+}
+
+tampilBeranda();
+if ("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js").catch(()=>{}); }
+</script>
+</body>
+</html>
